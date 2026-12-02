@@ -56,14 +56,13 @@
 
   const navLinks = $$('.nav a');
   const scaled = $$('[data-name]');
-  let zoomActive = false;
   const scaleIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target;
       const sec = el.closest('section') || el;
       navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + sec.id ? 'true' : 'false'));
-      if (el.id === 'how' && zoomActive) return;
+      if (el.id === 'how') { setScale(hiwScales[hiwCur], hiwSw[hiwCur], el.dataset.name); return; }
       setScale(el.dataset.scale || '', +el.dataset.sw || 40, el.dataset.name);
     });
   }, { rootMargin: '-48% 0px -48% 0px' });
@@ -124,66 +123,48 @@
     addEventListener('blur', () => fc.classList.add('is-out'));
   }
 
-  /* ---------- How it works: scroll-scrubbed zoom ---------- */
-  const zoom = $('#how');
-  const figs = $$('.stage figure');
-  const steps = $$('.steps li');
-  const ssText = $('.ss-text'), ssUnit = $('.ss-unit');
-  const zoomCapable = () => !reduced && matchMedia('(min-width: 901px)').matches;
-  if (zoom && figs.length) {
-    const N = figs.length;
-    figs.forEach(f => { f.style.transformOrigin = `${f.dataset.fx} ${f.dataset.fy}`; });
-    let lastStep = -1, ticking = false;
-
-    const render = () => {
-      ticking = false;
-      if (!zoomCapable()) { zoomActive = false; return; }
-      const r = zoom.getBoundingClientRect();
-      const total = zoom.offsetHeight - innerHeight;
-      const p = clamp(-r.top / total, 0, 1);
-      zoomActive = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
-      // dwell on each plate, then zoom through to the next
-      const raw = p * (N - 1);
-      const base = Math.min(Math.floor(raw), N - 2);
-      const frac = raw - base;
-      const t = clamp((frac - 0.42) / 0.58, 0, 1);
-      const eased = t * t * (3 - 2 * t);
-      const pos = base + eased;
-
-      figs.forEach((f, i) => {
-        const d = pos - i;
-        let o = 0, s = 1, b = 0;
-        if (d >= 0 && d < 1) {            // outgoing: dive into its focal point
-          s = 1 + d * d * 5;
-          o = clamp(1 - (d - 0.35) / 0.5, 0, 1);
-          b = clamp((d - 0.2) * 10, 0, 8);
-        } else if (d < 0 && d > -1) {      // incoming: resolve from a point
-          s = 0.25 + 0.75 * (1 + d);
-          o = clamp((1 + d - 0.3) / 0.5, 0, 1);
-          b = clamp(-d * 10, 0, 6);
-        } else if (Math.abs(d) < 0.001) { o = 1; }
-        if (i === N - 1 && d >= 0) { o = 1; s = 1; b = 0; }
-        f.style.opacity = o.toFixed(3);
-        f.style.transform = `scale(${s.toFixed(4)})`;
-        f.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : 'none';
-        f.style.zIndex = d < 0 ? 2 : 1;
-      });
-
-      const step = clamp(Math.round(pos), 0, N - 1);
-      if (step !== lastStep) {
-        lastStep = step;
-        steps.forEach((li, k) => li.classList.toggle('is-on', k === step));
-        const f = figs[step];
-        ssText.innerHTML = `<b>${f.dataset.unit}</b> · ${f.dataset.strip}`;
-        ssUnit.textContent = f.dataset.unit;
-      }
-      if (zoomActive) setScale(figs[step].dataset.unit, +figs[step].dataset.sw, 'How it works');
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    render();
-  }
+  /* ---------- How it works: six stages, chosen by click or arrow keys (no scroll hijack) ---------- */
+  const hiwSteps = $$('.hiw-step');
+  const hiwImgs = $$('.hiw-img');
+  const hiwCapN = $('.hiw-cap-n'), hiwCapT = $('.hiw-cap-t'), hiwMedia = $('#hiw-media');
+  const hiwScales = ['1 m', '1 cm', '100 µm', '10 nm', '10 nm', 'ΔI'];
+  const hiwSw = [64, 40, 56, 44, 44, 30];
+  const warm = i => { const im = hiwImgs[i]; if (im && im.loading === 'lazy') im.loading = 'eager'; };
+  let hiwCur = 0;
+  const hiwSelect = (i, focus) => {
+    if (i === hiwCur || !hiwImgs[i]) return;
+    const im = hiwImgs[i];
+    // never fade to a blank frame: if the image is still loading, keep the current one until it is ready
+    if (!im.complete || !im.naturalWidth) {
+      warm(i);
+      hiwSteps.forEach((b, k) => b.setAttribute('aria-busy', k === i));
+      im.addEventListener('load', () => { hiwSteps[i].removeAttribute('aria-busy'); hiwSelect(i, focus); }, { once: true });
+      return;
+    }
+    hiwCur = i;
+    hiwSteps.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    hiwImgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); im.setAttribute('aria-hidden', k !== i); });
+    hiwCapN.textContent = hiwImgs[i].dataset.n;
+    hiwCapT.textContent = hiwImgs[i].dataset.cap;
+    hiwMedia.setAttribute('aria-labelledby', hiwSteps[i].id);
+    setScale(hiwScales[i], hiwSw[i], 'How it works');
+    warm(i + 1);
+    if (focus) hiwSteps[i].focus({ preventScroll: true });
+  };
+  hiwSteps.forEach((b, i) => {
+    b.addEventListener('click', () => hiwSelect(i));
+    b.addEventListener('mouseenter', () => warm(i));
+    b.addEventListener('keydown', e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      hiwSelect((hiwCur + k + hiwSteps.length) % hiwSteps.length, true);
+    });
+  });
+  // preload every stage once the section is near, so no stage ever flashes blank
+  if (hiwImgs.length) new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { hiwImgs.forEach((_, k) => warm(k)); o.disconnect(); }
+  }, { rootMargin: '400px 0px' }).observe($('#how'));
 
   /* ---------- Applications: one figure, switched per biomarker ---------- */
   const markers = $$('.marker');

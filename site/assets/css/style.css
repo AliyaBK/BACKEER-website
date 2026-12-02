@@ -1157,3 +1157,57 @@ body:not(.menu-open) .header.on-video .nav a:hover { color: #8be6ff; background:
 
 /* phones: portrait still while the video loads (the video tag has no poster, which some phones stretch) */
 @media (max-width: 760px) { .hero-stage { background-image: url("../img/hero-poster-mobile.webp?v=2"); background-position: center top; } }
+
+/* ===== How it works (SMF platform): six stages, click to switch, calm crossfade ===== */
+.hiw { background: var(--plate); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hiw-grid { display: grid; grid-template-columns: 42fr 58fr; gap: clamp(32px, 4vw, 64px); align-items: start; }
+.hiw-copy .kicker { margin-bottom: 14px; }
+.hiw-h { font-size: clamp(30px, 3.5vw, 52px); }
+.hiw-h span { display: block; white-space: nowrap; }
+.hiw-lede { margin-top: 18px; color: var(--ink-2); font-size: 17px; line-height: 1.55; max-width: 46ch; }
+.hiw-steps { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.hiw-steps li { border-bottom: 1px solid var(--line); }
+.hiw-step { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 3px; width: 100%; padding: 11px 0 11px 16px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.hiw-step::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: transparent; transition: background-color 0.3s ease-in-out; }
+.hiw-k { font: 500 11.5px/1.5 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); transition: color 0.3s ease-in-out; }
+.hiw-t { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--meta); transition: color 0.3s ease-in-out; }
+/* physical scale: a tiny ruler; the optical response (ΔI) is marked as a signal, not a size */
+.hiw-scale { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--f-mono); color: var(--meta); white-space: nowrap; }
+.hiw-scale::before { content: ""; width: 18px; height: 7px; border: 1px solid currentColor; border-top: 0; opacity: 0.7; }
+.hiw-scale.is-signal { padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 999px; font-style: italic; }
+.hiw-scale.is-signal::before { display: none; }
+.hiw-step:hover .hiw-t, .hiw-step:hover .hiw-k { color: var(--ink-2); }
+.hiw-step:hover::before { background: var(--line-2); }
+.hiw-step[aria-selected="true"]::before { background: var(--cyan); }
+.hiw-step[aria-selected="true"] .hiw-k { color: var(--cyan-ink); }
+.hiw-step[aria-selected="true"] .hiw-t { color: var(--ink); }
+.hiw-step[aria-selected="true"] .hiw-scale { color: var(--ink); }
+.hiw-step[aria-selected="true"] .hiw-scale.is-signal { border-color: var(--cyan); color: var(--cyan-ink); }
+.hiw-step:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+/* media: one fixed 4:3 frame, images crossfade inside it, caption pinned to the bottom */
+.hiw-media { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.hiw-frame { position: relative; aspect-ratio: 4 / 3; background: #eef1f4; overflow: hidden; }
+.hiw-img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.02); transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out; }
+.hiw-img.is-on { opacity: 1; transform: scale(1); }
+.hiw-cap { display: flex; align-items: baseline; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); font: 400 12px/1.4 var(--f-mono); color: var(--ink-2); min-height: 44px; }
+.hiw-cap-n { color: var(--cyan-ink); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  .hiw-img, .hiw-step::before, .hiw-k, .hiw-t { transition: none; }
+  .hiw-img { transform: none; }
+}
+/* tablet / phone: headline, intro, media, then the stage list; manual selection only */
+@media (max-width: 900px) {
+  .hiw-grid { display: flex; flex-direction: column; gap: 0; }
+  .hiw-copy { display: contents; }
+  .hiw-copy .kicker { order: 1; }
+  .hiw-h { order: 2; }
+  .hiw-lede { order: 3; }
+  .hiw-media { order: 4; margin-top: 22px; }
+  .hiw-steps { order: 5; margin-top: 18px; }
+}
+@media (max-width: 600px) {
+  .hiw-h { font-size: clamp(28px, 8vw, 36px); }
+  .hiw-lede { font-size: 16px; }
+  .hiw-t { font-size: 14.5px; }
+  .hiw-cap { padding: 10px 14px; font-size: 11px; }
+}

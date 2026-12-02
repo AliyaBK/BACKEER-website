@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Martian+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261006190017">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202165204">
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
-  <script src="assets/js/main.js?v=20261006181545" defer></script>
+  <script src="assets/js/main.js?v=20261202165245" defer></script>
 </head>
 <body>
 
@@ -216,48 +216,51 @@
     </div>
   </section>
 
-  <!-- 4. How it works: powers of ten -->
-  <section class="zoom" id="how" data-name="How it works">
-    <div class="wrap zoom-sticky">
-      <div class="zoom-copy">
-        <h2 class="lines"><span>A biomarker binds.</span> <span>The light changes.</span> <span>We measure it.</span></h2>
-        <p>An antibody-coated optical fiber tip captures the target biomarker, and the reflected light shifts. No labels, no lengthy lab processing.</p>
-        <ol class="steps">
-          <li class="is-on"><b>1 m</b>It starts in our lab, with standard optical fiber.</li>
-          <li><b>1 cm</b>A CO₂ laser splicer melts its tip into a sphere.</li>
-          <li><b>100 µm</b>Under the electron microscope: a ~490 µm glass sphere.</li>
-          <li><b>10 µm</b>Antibodies on its surface catch one biomarker, such as CD44.</li>
-          <li><b>10 nm</b>Binding changes the refractive index at the surface.</li>
-          <li><b>λ</b>The reflected spectrum shifts. We measure the shift.</li>
+  <!-- 4. How it works: SMF platform, six stages -->
+  <section class="sec hiw" id="how" data-scale="1 m" data-sw="64" data-name="How it works">
+    <div class="wrap hiw-grid">
+      <div class="hiw-copy">
+        <p class="kicker cyan">How it works · SMF platform</p>
+        <h2 class="hiw-h"><span>A biomarker binds.</span> <span>The light changes.</span> <span>We measure it.</span></h2>
+        <p class="hiw-lede">Antibody-functionalized optical fiber sensors selectively capture target biomarkers. Binding alters the optical response, enabling label-free detection through changes in reflected light intensity.</p>
+        <ol class="hiw-steps" role="tablist" aria-label="How it works, six stages">
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-01" aria-controls="hiw-media" aria-selected="true" tabindex="0" data-i="0">
+            <span class="hiw-k">01 · Laboratory scale</span><span class="hiw-scale">1 m</span>
+            <span class="hiw-t">Sensor fabrication begins with standard optical fiber and precision fabrication equipment.</span>
+          </button></li>
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-02" aria-controls="hiw-media" aria-selected="false" tabindex="-1" data-i="1">
+            <span class="hiw-k">02 · Fabrication scale</span><span class="hiw-scale">1 cm</span>
+            <span class="hiw-t">A CO₂ laser shapes the fiber tip into a microscale glass ball resonator.</span>
+          </button></li>
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-03" aria-controls="hiw-media" aria-selected="false" tabindex="-1" data-i="2">
+            <span class="hiw-k">03 · Microscale</span><span class="hiw-scale">100 µm</span>
+            <span class="hiw-t">Electron microscopy reveals the geometry of the fabricated glass resonator.</span>
+          </button></li>
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-04" aria-controls="hiw-media" aria-selected="false" tabindex="-1" data-i="3">
+            <span class="hiw-k">04 · Molecular recognition</span><span class="hiw-scale">10 nm</span>
+            <span class="hiw-t">Surface-bound antibodies selectively capture target biomarkers.</span>
+          </button></li>
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-05" aria-controls="hiw-media" aria-selected="false" tabindex="-1" data-i="4">
+            <span class="hiw-k">05 · Optical interaction</span><span class="hiw-scale">10 nm</span>
+            <span class="hiw-t">Biomarker binding alters the local refractive index at the sensing surface.</span>
+          </button></li>
+          <li><button type="button" class="hiw-step" role="tab" id="hiw-tab-06" aria-controls="hiw-media" aria-selected="false" tabindex="-1" data-i="5">
+            <span class="hiw-k">06 · Optical detection</span><span class="hiw-scale is-signal">ΔI</span>
+            <span class="hiw-t">The interrogator measures changes in reflected light intensity.</span>
+          </button></li>
         </ol>
       </div>
-      <div class="stage" aria-label="Zooming from an optical fiber down to the biomarker binding on its surface">
-        <figure data-unit="1 m" data-sw="64" data-fx="52%" data-fy="58%" data-strip="Fabrication bench · Nazarbayev University">
-          <img src="assets/img/lab-bench.webp" alt="BACKEER lab bench with the laser splicer and analysis computer" width="420" height="678" loading="lazy">
-          <figcaption><b>1 m</b>It starts in our lab, with standard optical fiber.</figcaption>
-        </figure>
-        <figure data-unit="1 cm" data-sw="40" data-fx="50%" data-fy="56%" data-strip="CO₂ laser splicer, fiber holders · Nazarbayev University">
-          <img src="assets/img/lab-splicer.webp" alt="Inside the CO2 laser splicer: two fiber holders marked 125 aligned around the fiber" width="480" height="372" loading="lazy">
-          <figcaption><b>1 cm</b>A CO₂ laser splicer melts the fiber tip into a sphere.</figcaption>
-        </figure>
-        <figure class="dark" data-unit="100 µm" data-sw="56" data-fx="62%" data-fy="44%" data-strip="SEM ×100 · sphere measured at 485–492 µm">
-          <img src="assets/img/sem-ball-2.webp" alt="Electron micrograph of the sphere with its 485 to 492 micrometre diameter marked" width="448" height="246" loading="lazy">
-          <figcaption><b>100 µm</b>Under the electron microscope: a ~490 µm glass sphere on a 125 µm fiber.</figcaption>
-        </figure>
-        <figure class="fit" data-unit="10 µm" data-sw="36" data-fx="74%" data-fy="39%" data-strip="CD44 capture on the sensor surface">
-          <img src="assets/img/cd44-diagram.webp" alt="Diagram: CD44 antibodies on the sphere capture CD44-expressing cancer cells" width="1200" height="651" loading="lazy">
-          <figcaption><b>10 µm</b>Antibodies on its surface catch one biomarker, such as CD44 on cancer cells.</figcaption>
-        </figure>
-        <figure class="fit" data-unit="10 nm" data-sw="48" data-fx="50%" data-fy="40%" data-strip="Antibody layer on the fiber surface">
-          <img src="assets/img/antibody-layer.webp" alt="Diagram of antibodies immobilized on the fiber surface" width="371" height="648" loading="lazy">
-          <figcaption><b>10 nm</b>When the biomarker binds, the refractive index at the surface changes.</figcaption>
-        </figure>
-        <figure class="fit" data-unit="λ 1580–1620 nm" data-sw="72" data-fx="50%" data-fy="50%" data-strip="LCN1 spectra, buffer → 80 ng/mL · Opt. Lasers Eng. 2025">
-          <img src="assets/img/spectrum-shift.webp" alt="Measured reflection spectra shifting as LCN1 concentration rises" width="640" height="260" loading="lazy">
-          <figcaption><b>λ</b>The reflected spectrum shifts, and we measure that shift.</figcaption>
-        </figure>
-        <div class="stage-strip" aria-hidden="true"><span class="ss-text"><b>1 m</b> · Fabrication bench · Nazarbayev University</span><span class="sbar" style="--w:48px"><i></i><span class="ss-unit">1 m</span></span></div>
-      </div>
+      <figure class="hiw-media" id="hiw-media" role="tabpanel" aria-labelledby="hiw-tab-01">
+        <div class="hiw-frame">
+          <img class="hiw-img is-on" src="assets/img/hiw-01-fabrication.webp" alt="Fujikura LZM-100 LAZERMaster CO2 laser fabrication system on a lab bench" width="556" height="440" style="object-fit:cover;object-position:50% 50%" data-cap="CO₂ laser fabrication system · Nazarbayev University" data-n="01">
+          <img class="hiw-img" src="assets/img/hiw-02-splicer.webp" alt="Inside the CO2 laser splicer: the fiber held between two 125 µm fiber clamps" width="977" height="956" style="object-fit:cover;object-position:50% 52%" data-cap="Optical fiber fabrication · CO₂ laser splicer" data-n="02" loading="lazy" aria-hidden="true">
+          <img class="hiw-img" src="assets/img/hiw-03-sem.webp" alt="Scanning electron micrograph of the glass ball resonator on the fiber tip, diameter measured at 485 to 492 µm, with a 100 µm scale bar" width="1022" height="568" style="object-fit:contain;object-position:50% 50%" data-cap="SEM ×100 · Ball resonator, approximately 490 µm" data-n="03" loading="lazy" aria-hidden="true">
+          <img class="hiw-img" src="assets/img/hiw-04-antibodies.webp" alt="Illustration: antibodies immobilized on the surface of the ball resonator at the end of the optical fiber" width="850" height="638" style="object-fit:contain;object-position:50% 50%" data-cap="Antibody-functionalized sensing surface · Illustration" data-n="04" loading="lazy" aria-hidden="true">
+          <img class="hiw-img" src="assets/img/hiw-05-binding.webp" alt="Illustration: biomarker molecules bound to the antibodies on the resonator surface" width="850" height="638" style="object-fit:contain;object-position:50% 50%" data-cap="Biomarker–antibody interaction · Illustration" data-n="05" loading="lazy" aria-hidden="true">
+          <img class="hiw-img" src="assets/img/hiw-06-intensity.webp" alt="Conceptual illustration: reflected light intensity stays flat before binding and rises after biomarker binding; the curves are illustrative, not measured data" width="1200" height="900" style="object-fit:contain;object-position:50% 50%" data-cap="Intensity-based optical detection · Conceptual illustration" data-n="06" loading="lazy" aria-hidden="true">
+        </div>
+        <figcaption class="hiw-cap"><span class="hiw-cap-n">01</span><span class="hiw-cap-t">CO₂ laser fabrication system · Nazarbayev University</span></figcaption>
+      </figure>
     </div>
   </section>
 
